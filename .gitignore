@@ -51,3 +51,8 @@ testem.log
 # System Files
 .DS_Store
 Thumbs.db
+
+# Dados locais da administracao
+server/uploads/
+server/logs/
+.env

@@ -33,9 +33,15 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
             chain.doFilter(request, response);
             return;
         }
-        UsernamePasswordAuthenticationToken authenticationToken =
-                getAuthentication(request);
-        SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        try {
+            UsernamePasswordAuthenticationToken authenticationToken = getAuthentication(request);
+            SecurityContextHolder.getContext().setAuthentication(authenticationToken);
+        } catch (com.auth0.jwt.exceptions.JWTVerificationException | org.springframework.security.core.AuthenticationException e) {
+            SecurityContextHolder.clearContext();
+            response.setStatus(401); response.setContentType("application/json");
+            response.getWriter().write("{\"message\":\"Sessao invalida ou conta inativa. Entre novamente.\"}");
+            return;
+        }
         chain.doFilter(request, response);
     }
 
@@ -48,6 +54,7 @@ public class JWTAuthorizationFilter extends BasicAuthenticationFilter {
 
         if (username != null) {
             User user = (User) authService.loadUserByUsername(username);
+            if (!user.isEnabled()) throw new org.springframework.security.authentication.DisabledException("Conta inativa");
             return new UsernamePasswordAuthenticationToken(
                     user,
                     null,

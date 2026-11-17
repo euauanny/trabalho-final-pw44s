@@ -55,11 +55,17 @@ public class User implements UserDetails {
     @Column(length = 100, unique = true)
     private String email;
 
+    @Column(nullable = false)
+    private boolean active;
+
+    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    private Role role;
+
     @Override
     @Transient
     @JsonIgnore
     public Collection<? extends GrantedAuthority> getAuthorities() {
-        return AuthorityUtils.createAuthorityList("ROLE_USER");
+        return role == null ? java.util.List.of() : AuthorityUtils.createAuthorityList("ROLE_" + role.name());
     }
 
     @Override
@@ -87,7 +93,7 @@ public class User implements UserDetails {
     @Transient
     @JsonIgnore
     public boolean isEnabled() {
-        return true;
+        return active && role != null;
     }
 
 }

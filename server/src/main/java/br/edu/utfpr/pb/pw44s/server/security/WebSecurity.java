@@ -22,6 +22,7 @@ import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
 import java.util.List;
 
+@org.springframework.security.config.annotation.method.configuration.EnableMethodSecurity
 @EnableWebSecurity
 @Configuration
 public class WebSecurity {
@@ -47,19 +48,24 @@ public class WebSecurity {
 
         http.headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
         http.csrf(AbstractHttpConfigurer::disable);
-        http.cors(cors -> corsConfigurationSource());
+        http.cors(cors -> cors.configurationSource(corsConfigurationSource()));
         http.exceptionHandling(exceptionHandling ->
                 exceptionHandling.authenticationEntryPoint(authenticationEntryPoint));
 
         http.authorizeHttpRequests(authorize -> authorize
-                .requestMatchers(HttpMethod.POST, "/users/**").permitAll()
-                .requestMatchers("/error/**").permitAll()
-                .requestMatchers("/h2-console/**").permitAll()
-                .requestMatchers("/products/**").permitAll()
-                .requestMatchers("/categories/**").permitAll()
+                .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
+                .requestMatchers(HttpMethod.POST, "/users", "/login").permitAll()
+                .requestMatchers("/error/**", "/v3/api-docs/**", "/swagger-ui/**", "/swagger-ui.html").permitAll()
+                .requestMatchers("/admin/users/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/admin/**").hasAnyRole("ADMIN", "OPERADOR", "VISUALIZADOR")
+                .requestMatchers("/admin/**").hasAnyRole("ADMIN", "OPERADOR")
+                .requestMatchers(HttpMethod.GET, "/products/**", "/categories/**").permitAll()
+                .requestMatchers("/products/**", "/categories/**").hasRole("ADMIN")
+                .requestMatchers(HttpMethod.GET, "/orders/**").authenticated()
+                .requestMatchers(HttpMethod.POST, "/orders/checkout").hasAnyRole("ADMIN", "OPERADOR")
+                .requestMatchers("/orders/**").denyAll()
                 .anyRequest().authenticated()
         );
-
         http.authenticationManager(authenticationManager)
                 .addFilter(new JWTAuthenticationFilter(authenticationManager, authService))
                 .addFilter(new JWTAuthorizationFilter(authenticationManager, authService))

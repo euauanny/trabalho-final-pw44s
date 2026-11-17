@@ -38,4 +38,9 @@ public class Order {
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     private java.util.List<OrderItems> items;
     private java.math.BigDecimal total;
+
+    @Builder.Default
+    @jakarta.persistence.Enumerated(jakarta.persistence.EnumType.STRING)
+    @jakarta.persistence.Column(nullable = false)
+    private OrderStatus status = OrderStatus.AGUARDANDO_PAGAMENTO;
 }

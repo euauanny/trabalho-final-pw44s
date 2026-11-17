@@ -25,6 +25,9 @@ public class UserService {
             throw new IllegalStateException("Email ja cadastrado");
         }
 
+        // Autocadastro nunca aceita ativacao ou perfil enviados pelo cliente.
+        user.setActive(false);
+        user.setRole(null);
         // Protege a senha antes de salvar.
         user.setPassword(passwordEncoder.encode(user.getPassword()));
         return this.userRepository.save(user);

@@ -15,20 +15,21 @@ import lombok.NoArgsConstructor;
 @Builder
 public class UserDTO {
 
-    @NotNull
+    @jakarta.validation.constraints.NotBlank
     @Size(min = 4, max = 50)
     private String username;
 
-    @NotNull
+    @jakarta.validation.constraints.NotBlank
     @Size(min = 4, max = 50)
     private String displayName;
 
-    @NotNull
-    @Size(min = 6)
+    @jakarta.validation.constraints.NotBlank
+    @Size(min = 6, max = 72)
     @Pattern(regexp = "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d).*$")
     private String password;
 
-    @NotNull
+    @jakarta.validation.constraints.NotBlank
     @Email
+    @Size(max = 100)
     private String email;
 }
