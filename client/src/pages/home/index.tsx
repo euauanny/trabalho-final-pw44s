@@ -67,7 +67,7 @@ export const HomePage = () => {
     };
 
     loadProducts();
-  }, [selectedCategory]);
+  }, [selectedCategory,showToast]);
 
   const visibleProducts = useMemo(
     // Recorta apenas os produtos da pagina atual.

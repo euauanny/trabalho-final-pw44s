@@ -13,7 +13,7 @@ const TopMenu = () => {
 
   // Itens do menu mudam conforme o login. Carrinho, pedidos e conta so aparecem autenticados.
   const items: MenuItem[] = [
-    { label: "Produtos", icon: "pi pi-shopping-bag", command: () => navigate("/") },
+    { label: "Produtos", icon: "pi pi-shopping-bag", command: () => navigate("/store") },
     ...(authenticated
       ? [
           { label: "Carrinho", icon: "pi pi-shopping-cart", command: () => navigate("/cart") },

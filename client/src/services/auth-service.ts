@@ -1,5 +1,5 @@
 import type { IUserRegister, IUserLogin, IResponse } from "@/commons/types";
-import { api } from "@/lib/axios";
+import { api, getApiError } from "@/lib/axios";
 
 const signup = async (user: IUserRegister): Promise<IResponse> => {
   try {
@@ -11,7 +11,8 @@ const signup = async (user: IUserRegister): Promise<IResponse> => {
       message: "Usuario cadastrado com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status ?? 400,
       success: false,
@@ -31,7 +32,8 @@ const login = async (user: IUserLogin): Promise<IResponse> => {
       message: "Login bem-sucedido",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status ?? 401,
       success: false,

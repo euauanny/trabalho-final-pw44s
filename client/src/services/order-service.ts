@@ -1,5 +1,5 @@
 import type { ICheckout, IResponse } from "@/commons/types";
-import { api } from "@/lib/axios";
+import { api, getApiError } from "@/lib/axios";
 
 const findAll = async (): Promise<IResponse> => {
   try {
@@ -11,7 +11,8 @@ const findAll = async (): Promise<IResponse> => {
       message: "Pedidos carregados com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,
@@ -31,7 +32,8 @@ const checkout = async (payload: ICheckout): Promise<IResponse> => {
       message: "Pedido finalizado com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,

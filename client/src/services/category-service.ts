@@ -1,5 +1,5 @@
 import type { IResponse } from "@/commons/types";
-import { api } from "@/lib/axios";
+import { api, getApiError } from "@/lib/axios";
 
 const findAll = async (): Promise<IResponse> => {
   try {
@@ -11,7 +11,8 @@ const findAll = async (): Promise<IResponse> => {
       message: "Lista de categorias carregada com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,

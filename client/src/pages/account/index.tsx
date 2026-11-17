@@ -48,8 +48,14 @@ export const AccountPage = () => {
   };
 
   useEffect(() => {
-    loadAddresses();
-  }, []);
+    let active=true;
+    AddressService.findAll().then(response=>{
+      if(!active)return;
+      if(response.success && Array.isArray(response.data))setAddresses(response.data as IAddress[]);
+      else showToast({severity:'error',summary:'Erro',detail:'Nao foi possivel carregar seus enderecos.'});
+    });
+    return()=>{active=false;};
+  }, [showToast]);
 
   const handleCepBlur = async () => {
     // Ao sair do campo CEP, consulta ViaCEP para preencher logradouro/bairro.

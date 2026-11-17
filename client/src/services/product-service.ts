@@ -1,5 +1,5 @@
 import type { IResponse } from "@/commons/types";
-import { api } from "@/lib/axios";
+import { api, getApiError } from "@/lib/axios";
 
 const productURL = "/products";
 
@@ -13,7 +13,8 @@ const findAll = async (categoryId?: number): Promise<IResponse> => {
       message: "Lista de produtos carregada com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,
@@ -33,7 +34,8 @@ const findById = async (id: number): Promise<IResponse> => {
       message: "Produto carregado com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,

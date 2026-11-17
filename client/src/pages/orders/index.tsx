@@ -28,7 +28,7 @@ export const OrdersPage = () => {
     };
 
     loadOrders();
-  }, []);
+  }, [showToast]);
 
   return (
     <div className="orders-page">

@@ -1,5 +1,5 @@
 import type { IAddress, IResponse } from "@/commons/types";
-import { api } from "@/lib/axios";
+import { api, getApiError } from "@/lib/axios";
 
 const addressURL = "/addresses";
 
@@ -13,7 +13,8 @@ const findAll = async (): Promise<IResponse> => {
       message: "Enderecos carregados com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,
@@ -33,7 +34,8 @@ const save = async (address: IAddress): Promise<IResponse> => {
       message: "Endereco salvo com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,
@@ -52,7 +54,8 @@ const update = async (address: IAddress): Promise<IResponse> => {
       message: "Endereco atualizado com sucesso",
       data: data.data,
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,
@@ -70,7 +73,8 @@ const remove = async (id: number): Promise<IResponse> => {
       success: true,
       message: "Endereco excluido com sucesso",
     };
-  } catch (err: any) {
+  } catch (error: unknown) {
+    const err = getApiError(error);
     return {
       status: err.response?.status,
       success: false,

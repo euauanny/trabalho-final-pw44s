@@ -33,7 +33,7 @@ export const RegisterPage = () => {
       showToast({
         severity: "success",
         summary: "Sucesso",
-        detail: "Usuario cadastrado.",
+        detail: "Conta cadastrada. Aguarde um administrador atribuir seu perfil e ativar seu acesso.",
         life: 2500,
       });
       setTimeout(() => navigate("/login"), 800);

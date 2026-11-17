@@ -40,13 +40,13 @@ export const LoginPage = () => {
         detail: "Login efetuado com sucesso.",
         life: 2000,
       });
-      navigate(from || "/", { replace: true });
+      navigate(from?.startsWith("/admin") ? from : "/admin", { replace: true });
     } else {
       // Se o backend retornar erro, exibe toast global.
       showToast({
         severity: "error",
         summary: "Erro",
-        detail: "Usuario ou senha invalidos.",
+        detail: "Usuário ou senha inválidos, ou conta ainda não ativada pelo administrador.",
       });
     }
 

@@ -52,8 +52,15 @@ export const CheckoutPage = () => {
       navigate("/cart");
       return;
     }
-    loadAddresses();
-  }, []);
+    let active=true;
+    AddressService.findAll().then(response=>{
+      if(active && response.success && Array.isArray(response.data)){
+        const loaded=response.data as IAddress[];
+        setAddresses(loaded);setSelectedAddressId(loaded[0]?.id);
+      }
+    });
+    return()=>{active=false;};
+  }, [cart.length,navigate]);
 
   const handleCepBlur = async () => {
     // Busca dados do CEP no ViaCEP e preenche o formulario.
