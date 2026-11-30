@@ -85,7 +85,7 @@ public class WebSecurity {
         CorsConfiguration configuration = new CorsConfiguration();
         configuration.setAllowedOrigins(List.of("*"));
         configuration.setAllowedMethods(
-                List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD", "TRACE", "CONNECT"));
+                List.of("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD", "TRACE", "CONNECT"));
         configuration.setAllowedHeaders(List.of(
                 "Authorization", "x-xsrf-token", "Access-Control-Allow-Headers", "Origin",
                 "Accept", "X-Requested-With", "Content-Type", "Access-Control-Request-Method",

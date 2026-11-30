@@ -364,4 +364,19 @@ class AdminWorkflowTests {
     );
     assertEquals(200, request("GET", "/v3/api-docs", null, null).statusCode());
   }
+
+  @Test
+  void browserCanPreflightAdministrativePatches() throws Exception {
+    for (String path : new String[]{"/admin/users/5/access", "/admin/orders/1/status"}) {
+      var request = HttpRequest.newBuilder(URI.create("http://localhost:" + port + path))
+          .header("Origin", "http://localhost:5173")
+          .header("Access-Control-Request-Method", "PATCH")
+          .header("Access-Control-Request-Headers", "authorization,content-type")
+          .method("OPTIONS", HttpRequest.BodyPublishers.noBody()).build();
+      var response = client.send(request, HttpResponse.BodyHandlers.ofString());
+      assertEquals(200, response.statusCode(), response.body());
+      assertTrue(response.headers().firstValue("Access-Control-Allow-Methods").orElse("").contains("PATCH"));
+      assertTrue(response.headers().firstValue("Access-Control-Allow-Origin").isPresent());
+    }
+  }
 }

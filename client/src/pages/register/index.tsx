@@ -42,7 +42,7 @@ export const RegisterPage = () => {
       showToast({
         severity: "error",
         summary: "Erro",
-        detail: "Nao foi possivel cadastrar. Verifique usuario, email e senha.",
+        detail: response.message || "Não foi possível cadastrar. Tente novamente.",
       });
     }
 
